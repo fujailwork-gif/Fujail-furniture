@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fujail Furniture — Crafted for Your Space</title>
+<meta name="description" content="Fujail Furniture creates thoughtfully designed, custom-made furniture for bedrooms, living spaces and storage — crafted with care and built to become part of your home.">
+<meta property="og:title" content="Fujail Furniture — Crafted for Your Space">
+<meta property="og:description" content="Premium custom furniture, thoughtfully designed and built to last.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#f7f3ec; --paper:#fffdfa; --charcoal:#26221d; --charcoal-soft:#4a443c;
+    --wood:#a9754f; --wood-deep:#7d5539; --line:#e4dccc; --accent:#8c6a4a;
+    box-sizing:border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ivory:#1b1712; --paper:#221d17; --charcoal:#f3ede2; --charcoal-soft:#cfc4b3;
+      --line:#3a3226; --accent:#c79b6f; --wood-deep:#c79b6f;
+    }
+    :root:not([data-theme="light"]) header{background:rgba(27,23,18,.88);}
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth; scroll-padding-top: calc(76px + env(safe-area-inset-top,0px)); height:100%;}
+  body{
+    font-family:'Inter',system-ui,sans-serif; background:var(--ivory); color:var(--charcoal);
+    line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif; font-weight:500; letter-spacing:-0.01em;}
+  img,svg{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  .eyebrow{font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-weight:600;}
+  button{font-family:inherit; cursor:pointer;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+
+  /* Placeholder art block — swap for real photography later */
+  .ph{
+    position:relative; overflow:hidden; background:
+      linear-gradient(135deg, #cba274 0%, #a9754f 45%, #7d5539 100%);
+    display:flex; align-items:flex-end; color:#fff; isolation:isolate;
+  }
+  .ph::before{content:"";position:absolute; inset:0;
+    background-image:repeating-linear-gradient(115deg, rgba(255,255,255,.07) 0 2px, transparent 2px 26px);
+    z-index:0;}
+  .ph::after{content:"";position:absolute; inset:0; background:linear-gradient(0deg, rgba(0,0,0,.35), transparent 55%); z-index:0;}
+  .ph span{position:relative; z-index:1; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; padding:14px 16px; opacity:.85;}
+
+  /* Header */
+  header{position:sticky; top:0; z-index:50; background:rgba(247,243,236,.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top,0px);}
+  .nav{display:flex; align-items:center; justify-content:space-between; height:76px;}
+  .brand{font-family:'Fraunces',serif; font-size:1.25rem; letter-spacing:.04em; white-space:nowrap;}
+  .brand b{color:var(--wood-deep); font-weight:600;}
+  .nav-links{display:none; gap:28px; font-size:.9rem; font-weight:500; white-space:nowrap;}
+  .nav-links a{opacity:.8; transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .cta-btn{background:var(--charcoal); color:var(--paper); padding:11px 22px; border-radius:2px; font-size:.85rem; font-weight:600; letter-spacing:.02em; border:none; transition:transform .25s ease, background .25s;}
+  .cta-btn:hover{background:var(--wood-deep);}
+  .cta-btn.outline{background:transparent; color:var(--charcoal); border:1px solid var(--charcoal);}
+  .cta-btn.outline:hover{background:var(--charcoal); color:var(--paper);}
+  .burger{display:block; background:none; border:none; font-size:1.4rem;}
+  .mobile-menu{display:none; flex-direction:column; gap:2px; background:var(--paper); border-bottom:1px solid var(--line);}
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{padding:16px 24px; border-top:1px solid var(--line); font-size:.95rem;}
+  @media(min-width:1024px){ .nav-links{display:flex; align-items:center;} .burger{display:none;} .mobile-menu{display:none !important;} }
+
+  /* reveal animation */
+  .reveal{opacity:1; transform:none;}
+  .reveal.pending{opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.pending.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none; transition:none;} * {scroll-behavior:auto !important;} }
+
+  /* Hero */
+  .hero{position:relative; min-height:min(88vh, 720px); display:flex; align-items:flex-end;}
+  .hero .ph{position:absolute; top:0; right:0; bottom:0; left:0;}
+  .hero-inner{position:relative; z-index:2; padding:56px 24px 64px; color:#fff; max-width:1180px; margin:0 auto; width:100%;}
+  .hero h1{font-size:clamp(2.1rem, 6vw, 3.6rem); line-height:1.08; max-width:14ch;}
+  .hero p{margin-top:18px; max-width:44ch; font-size:1.05rem; color:rgba(255,255,255,.9);}
+  .hero-ctas{margin-top:30px; display:flex; gap:14px; flex-wrap:wrap;}
+  .hero .cta-btn.light{background:#fff; color:var(--charcoal);}
+  .hero .cta-btn.ghost{background:transparent; color:#fff; border:1px solid rgba(255,255,255,.7);}
+
+  section{padding:88px 0;}
+  section.wrap{padding-top:clamp(56px,8vw,88px); padding-bottom:clamp(56px,8vw,88px);}
+  .section-head{max-width:640px; margin-bottom:48px;}
+  .section-head h2{font-size:clamp(1.7rem,3.6vw,2.4rem); margin-top:10px;}
+  .section-head p{margin-top:14px; color:var(--charcoal-soft); font-size:1.02rem;}
+  .center{text-align:center; margin-left:auto; margin-right:auto;}
+
+  /* Intro editorial */
+  .intro-grid{display:grid; gap:40px; align-items:center;}
+  .intro-grid .ph{aspect-ratio:4/3; border-radius:3px;}
+  .intro-grid p{color:var(--charcoal-soft); margin-top:16px; font-size:1.02rem;}
+  @media(min-width:860px){ .intro-grid{grid-template-columns:1fr 1fr; gap:64px;} }
+
+  /* Collections */
+  .grid{display:grid; gap:22px; grid-template-columns:1fr;}
+  @media(min-width:640px){ .grid.cols-3{grid-template-columns:repeat(2,1fr);} .grid.cols-2{grid-template-columns:repeat(2,1fr);} }
+  @media(min-width:960px){ .grid.cols-3{grid-template-columns:repeat(3,1fr);} }
+  .card{background:var(--paper); border:1px solid var(--line); border-radius:4px; overflow:hidden; transition:transform .35s ease, box-shadow .35s ease; display:block; text-decoration:none; color:inherit;}
+  .card:hover{transform:translateY(-4px); box-shadow:0 18px 34px -18px rgba(38,34,29,.28);}
+  .card .ph{aspect-ratio:5/4; transition:transform .5s ease;}
+  .card:hover .ph{transform:scale(1.045);}
+  .card-body{padding:20px 20px 22px;}
+  .card-body h3{font-size:1.12rem;}
+  .card-body p{color:var(--charcoal-soft); font-size:.92rem; margin-top:6px;}
+  .card-link{display:inline-flex; align-items:center; gap:6px; margin-top:14px; font-size:.84rem; font-weight:600; color:var(--wood-deep);}
+  .card-link svg{width:14px; height:14px; transition:transform .25s;}
+  .card:hover .card-link svg{transform:translateX(4px);}
+
+  /* Products */
+  .price-tag{display:inline-block; margin-top:10px; font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); font-weight:600;}
+
+  /* Custom furniture split */
+  .split{display:grid; gap:36px;}
+  @media(min-width:860px){ .split{grid-template-columns:1fr 1fr; align-items:center; gap:60px;} }
+  .split .ph{aspect-ratio:4/3.2; border-radius:3px;}
+  .tag-list{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;}
+  .tag-list span{border:1px solid var(--line); padding:8px 14px; border-radius:30px; font-size:.82rem; color:var(--charcoal-soft);}
+
+  /* Craftsmanship strip */
+  .strip{display:flex; gap:16px; overflow-x:auto; padding-bottom:8px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;}
+  .strip .ph{min-width:230px; aspect-ratio:3/4; border-radius:3px; scroll-snap-align:start;}
+  .strip .ph span{font-size:.8rem; font-weight:600; opacity:1; text-shadow:0 1px 4px rgba(0,0,0,.7);}
+  .viewer{position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; border:none; padding:0; margin:0; background:#000; color:#fff; overflow:hidden;}
+  .viewer-track{display:flex; width:100%; height:100%; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior:contain;}
+  .viewer-track::-webkit-scrollbar{display:none;}
+  .viewer figure{flex:0 0 100%; height:100%; scroll-snap-align:center; scroll-snap-stop:always; position:relative;}
+  .viewer img{width:100%; height:100%; object-fit:contain;}
+  .viewer figcaption{position:absolute; left:0; right:0; bottom:calc(18px + env(safe-area-inset-bottom,0px)); text-align:center; font-weight:600; text-shadow:0 1px 4px #000;}
+  .viewer-close{position:absolute; top:calc(10px + env(safe-area-inset-top,0px)); right:12px; width:44px; height:44px; border-radius:50%; border:none; background:rgba(0,0,0,.6); color:#fff; font-size:1.3rem;}
+  .viewer-count{position:absolute; top:calc(20px + env(safe-area-inset-top,0px)); left:18px; font-size:.9rem; text-shadow:0 1px 4px #000;}
+  .strip::-webkit-scrollbar{height:6px;} .strip::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px;}
+
+  /* Why us */
+  .why-grid{display:grid; gap:28px; grid-template-columns:1fr;}
+  @media(min-width:640px){ .why-grid{grid-template-columns:repeat(2,1fr);} }
+  @media(min-width:960px){ .why-grid{grid-template-columns:repeat(3,1fr);} }
+  .why-item{padding:26px 4px; border-top:1px solid var(--line);}
+  .why-item h3{font-size:1.05rem; margin-bottom:8px;}
+  .why-item p{color:var(--charcoal-soft); font-size:.92rem;}
+
+  /* Testimonials */
+  .testi{background:var(--paper); border:1px solid var(--line); border-radius:4px; padding:28px; font-size:1.02rem;}
+  .testi .who{margin-top:18px; font-size:.85rem; color:var(--charcoal-soft); font-weight:600;}
+  .testi-note{font-size:.78rem; color:var(--charcoal-soft); margin-top:36px; text-align:center;}
+
+  /* Final CTA */
+  .final-cta{background:#26221d; color:#f7f3ec; border-radius:4px; padding:64px 28px; text-align:center;}
+  .final-cta h2{color:#fff; font-size:clamp(1.7rem,4vw,2.5rem); max-width:16ch; margin:0 auto;}
+  .final-cta .hero-ctas{justify-content:center; margin-top:30px;}
+
+  /* Form */
+  form{display:grid; gap:16px; grid-template-columns:1fr;}
+  @media(min-width:640px){ form{grid-template-columns:1fr 1fr;} form .full{grid-column:1/-1;} }
+  label{font-size:.82rem; font-weight:600; margin-bottom:6px; display:block;}
+  input,select,textarea{width:100%; border:1px solid var(--line); background:var(--paper); border-radius:3px; padding:12px 14px; font-size:.95rem; font-family:inherit; color:var(--charcoal);}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent);}
+  .field-error{color:#b3452c; font-size:.78rem; margin-top:5px; display:none;}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#b3452c;}
+  .field.invalid .field-error{display:block;}
+  .form-note{font-size:.8rem; color:var(--charcoal-soft); margin-top:4px;}
+  #formStatus{display:none; padding:14px 16px; border-radius:3px; font-size:.9rem; margin-top:16px;}
+  #formStatus.err{display:block; background:#fbeeea; color:#8a2f1c; border:1px solid #efc9c0;}
+  #formStatus.ok{display:block; background:#eef4ea; color:#3c5a2f; border:1px solid #cfe0c4;}
+
+  footer{background:#26221d; color:#f7f3ec; padding:64px 0 32px;}
+  footer .wrap{display:grid; gap:36px; grid-template-columns:1fr;}
+  @media(min-width:760px){ footer .wrap{grid-template-columns:1.4fr 1fr 1fr 1fr;} }
+  footer h4{font-size:.82rem; letter-spacing:.1em; text-transform:uppercase; color:#c9bfa9; margin-bottom:14px;}
+  footer a,footer p{color:#d8d2c4; font-size:.9rem;}
+  footer ul{list-style:none; display:grid; gap:10px;}
+  .foot-bottom{margin-top:48px; padding-top:24px; border-top:1px solid rgba(255,255,255,.12); display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; font-size:.78rem; color:#a89d87;}
+  .skip-link{position:absolute; left:-999px; top:0; background:#fff; color:#000; padding:10px 16px; z-index:100;}
+  .skip-link:focus{left:12px; top:12px;}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header>
+  <div class="wrap nav">
+    <a href="#main" class="brand"><b>FUJAIL</b> FURNITURE</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#collections">Furniture</a>
+      <a href="#custom">Custom Furniture</a>
+      <a href="#craftsmanship">About</a>
+      <a href="#work">Our Work</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="cta-btn" style="margin-left:8px;">Get a Quote</a>
+    </nav>
+    <button class="burger" id="burgerBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">☰</button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#collections">Furniture</a>
+    <a href="#custom">Custom Furniture</a>
+    <a href="#craftsmanship">About</a>
+    <a href="#work">Our Work</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact">Get a Quote</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" style="padding:0;">
+    <div class="ph" id="heroImage" aria-hidden="true" style="background-size:cover; background-position:center;"></div>
+    <div class="hero-inner reveal in">
+      <p class="eyebrow" style="color:#e9dcc7;">Fujail Furniture</p>
+      <h1 id="heroHeading">Furniture Crafted for the Way You Live.</h1>
+      <p id="heroSubtext">Thoughtfully designed furniture, crafted with care and built to become part of your home.</p>
+      <div class="hero-ctas">
+        <a href="#collections" class="cta-btn light">Explore Furniture</a>
+        <a href="#contact" class="cta-btn ghost">Request a Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="wrap">
+    <div class="intro-grid">
+      <div class="ph reveal" id="whoWeAreImage" aria-hidden="true"><span>Placeholder — studio / workshop image</span></div>
+      <div class="reveal">
+        <p class="eyebrow">Who We Are</p>
+        <h2 class="serif" id="whoWeAreHeading" style="font-size:clamp(1.6rem,3.4vw,2.2rem); margin-top:10px;">Furniture made with intention, not mass production.</h2>
+        <p id="whoWeAreText">Fujail Furniture creates thoughtfully designed furniture for bedrooms, living spaces, storage and everyday living. Every piece is considered from material to finish, built to sit comfortably in your home for years to come.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTIONS -->
+  <section id="collections" class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Collections</p>
+      <h2 class="serif">Furniture for every room.</h2>
+      <p>Explore our core collections, or start a custom project built around your space.</p>
+    </div>
+    <div class="grid cols-3" id="collectionsGrid"></div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="wrap" style="background:var(--paper); border-radius:4px;">
+    <div class="wrap" style="padding-left:0;padding-right:0;">
+      <div class="section-head reveal">
+        <p class="eyebrow">Featured Pieces</p>
+        <h2 class="serif">A few favourites.</h2>
+        <p>A small selection from our range — every piece can also be made to your own specification.</p>
+      </div>
+      <div class="grid cols-3" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- CUSTOM FURNITURE -->
+  <section id="custom" class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">Custom Furniture</p>
+        <h2 class="serif" id="customFurnitureHeading" style="font-size:clamp(1.7rem,3.6vw,2.4rem); margin-top:10px;">Made for Your Space.</h2>
+        <p id="customFurnitureText">Not every room fits a standard piece. We build furniture customized around your size, design, material, finish, storage needs and room layout — so it fits exactly where it's meant to.</p>
+        <div class="tag-list">
+          <span>Size</span><span>Design</span><span>Material</span><span>Finish</span><span>Storage</span><span>Room Layout</span>
+        </div>
+        <a href="#contact" class="cta-btn" style="display:inline-block; margin-top:28px;">Start a Custom Project</a>
+      </div>
+      <div class="ph reveal" id="customFurnitureImage" aria-hidden="true"><span>Placeholder — custom furniture in progress</span></div>
+    </div>
+  </section>
+
+  <!-- CRAFTSMANSHIP -->
+  <section id="craftsmanship" class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Craftsmanship</p>
+      <h2 class="serif" id="craftsmanshipHeading">From material to finished piece.</h2>
+      <p id="craftsmanshipText">Every piece moves through the same careful process — selection, cutting, construction, finishing and installation.</p>
+    </div>
+    <div class="strip reveal" id="craftsmanshipStrip"></div>
+  </section>
+
+  <!-- OUR WORK -->
+  <section id="work" class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Our Work</p>
+      <h2 class="serif">A look at recent projects.</h2>
+      <p>Explore our completed projects by category.</p>
+    </div>
+    <div class="grid cols-3" id="workGrid"></div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="wrap" style="padding-top:0;">
+    <div class="section-head reveal">
+      <p class="eyebrow">Why Fujail Furniture</p>
+      <h2 class="serif">Built around your home.</h2>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-item"><h3>Custom Designs</h3><p>Furniture shaped around your space, not the other way around.</p></div>
+      <div class="why-item"><h3>Quality Materials</h3><p>Materials chosen for durability, finish and everyday comfort.</p></div>
+      <div class="why-item"><h3>Skilled Craftsmanship</h3><p>Hands-on construction with attention to joinery and detail.</p></div>
+      <div class="why-item"><h3>Built for Your Space</h3><p>Measured and made to fit your rooms precisely.</p></div>
+      <div class="why-item"><h3>Attention to Detail</h3><p>Finishing touches considered at every stage of the process.</p></div>
+      <div class="why-item"><h3>Personal Service</h3><p>Direct communication from enquiry through to installation.</p></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Testimonials</p>
+      <h2 class="serif">What clients say.</h2>
+    </div>
+    <div class="grid cols-2 reveal" id="testimonialsGrid"></div>
+    <p class="testi-note" id="testiNote" style="display:none;">Testimonials shown are placeholders pending real client reviews.</p>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="wrap">
+    <div class="final-cta reveal">
+      <p class="eyebrow" style="color:#d8c8ac;">Get Started</p>
+      <h2 class="serif" style="margin-top:12px;">Let's Create Furniture That Belongs in Your Home.</h2>
+      <div class="hero-ctas">
+        <a href="#contact" class="cta-btn light">Get a Quote</a>
+        <a href="#contact" class="cta-btn ghost">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / QUOTE -->
+  <section id="contact" class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Get a Quote</p>
+      <h2 class="serif">Tell us about your project.</h2>
+      <p>Share a few details and we'll get back to you.</p>
+    </div>
+    <form id="quoteForm" novalidate class="reveal" aria-describedby="formStatus" action="https://formspree.io/f/xdekpwgg" method="POST">
+      <input type="hidden" name="_subject" value="New enquiry — Fujail Furniture">
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field full">
+        <label for="name">Name *</label>
+        <input id="name" name="name" type="text" required autocomplete="name">
+        <p class="field-error">Please enter your name.</p>
+      </div>
+      <div class="field">
+        <label for="phone">Phone *</label>
+        <input id="phone" name="phone" type="tel" required autocomplete="tel">
+        <p class="field-error">Please enter a valid phone number.</p>
+      </div>
+      <div class="field">
+        <label for="email">Email *</label>
+        <input id="email" name="email" type="email" required autocomplete="email">
+        <p class="field-error">Please enter a valid email address.</p>
+      </div>
+      <div class="field">
+        <label for="furnitureType">Furniture Type *</label>
+        <select id="furnitureType" name="furnitureType" required>
+          <option value="">Select one</option>
+          <option>Bed</option><option>Wardrobe</option><option>Dressing Table</option>
+          <option>Study Table</option><option>Shoe Rack</option><option>Storage Cabinet</option>
+          <option>Sofa Set</option><option>TV Unit</option><option>Full Room / Other</option>
+        </select>
+        <p class="field-error">Please select a furniture type.</p>
+      </div>
+      <div class="field">
+        <label for="orderType">Custom / Standard *</label>
+        <select id="orderType" name="orderType" required>
+          <option value="">Select one</option>
+          <option>Custom</option><option>Standard</option><option>Not sure yet</option>
+        </select>
+        <p class="field-error">Please select an option.</p>
+      </div>
+      <div class="field">
+        <label for="dimensions">Approximate Dimensions</label>
+        <input id="dimensions" name="dimensions" type="text" placeholder="e.g. 6ft x 4ft">
+      </div>
+      <div class="field full">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Tell us about your space and what you have in mind"></textarea>
+      </div>
+      <div class="field full">
+        <label>Reference Photo</label>
+        <p class="form-note">Have a photo or inspiration image? After you submit, send it to us on <a id="formWhatsapp" href="https://wa.me/918087278169" target="_blank" rel="noopener" style="color:var(--wood-deep); font-weight:600;">WhatsApp</a> and we'll add it to your enquiry.</p>
+      </div>
+      <div class="full">
+        <button type="submit" class="cta-btn">Submit Enquiry</button>
+        <div id="formStatus" role="status"></div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="brand" style="color:#fff;"><b style="color:#e2c9a0;">FUJAIL</b> FURNITURE</p>
+      <p style="margin-top:12px; max-width:34ch;">Furniture crafted for modern living.</p>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <ul><li><a href="#collections">Furniture</a></li><li><a href="#custom">Custom Furniture</a></li><li><a href="#craftsmanship">About</a></li><li><a href="#work">Our Work</a></li><li><a href="#contact">Contact</a></li></ul>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <ul><li><a href="#collections">Bedroom</a></li><li><a href="#collections">Living Room</a></li><li><a href="#collections">Wardrobes</a></li><li><a href="#collections">Storage</a></li></ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul><li><a id="footerWhatsapp" href="https://wa.me/918087278169" target="_blank" rel="noopener">WhatsApp — +91 80872 78169</a></li><li><a id="footerEmail" href="mailto:fujail.work@gmail.com">fujail.work@gmail.com</a></li><li><a id="footerAddress" href="#">Showroom address</a></li></ul>
+      <h4 style="margin-top:22px;">Social</h4>
+      <ul><li><a id="footerInstagram" href="#">Instagram (add link)</a></li><li><a id="footerFacebook" href="#">Facebook (add link)</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="year"></span> Fujail Furniture. All rights reserved.</span>
+    <span>Crafted for Your Space.</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Mobile nav
+const burger = document.getElementById('burgerBtn');
+const menu = document.getElementById('mobileMenu');
+burger.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+  burger.textContent = open ? '✕' : '☰';
+});
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); burger.textContent='☰';
+}));
+
+// Reveal on scroll — progressive enhancement with safety nets so content
+// is never permanently hidden if JS is slow, blocked, or the observer misses an element.
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  const revealEls = document.querySelectorAll('.reveal');
+  revealEls.forEach(el => el.classList.add('pending'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+  // Safety net: force-reveal anything still pending after 4s (covers edge cases
+  // like automated renderers or observers that never fire for off-screen content).
+  window.addEventListener('load', () => {
+    setTimeout(() => revealEls.forEach(el => el.classList.add('in')), 4000);
+  });
+}
+
+function esc(v) {
+  return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function cssUrl(u) { return 'url("' + String(u).replace(/"/g, '%22') + '")'; }
+
+// Card factory to avoid duplicated markup
+function makeCard(title, desc, tag, imgSrc, link) {
+  const el = document.createElement(link ? 'a' : 'div');
+  el.className = 'card reveal';
+  if (link) { el.href = link; }
+  const media = imgSrc
+    ? `<div class="ph" role="img" aria-label="${esc(title)}"></div>`
+    : `<div class="ph" aria-hidden="true"><span>Placeholder — ${esc(title)} image</span></div>`;
+  el.innerHTML = `
+    ${media}
+    <div class="card-body">
+      <h3>${esc(title)}</h3>
+      <p>${esc(desc)}</p>
+      ${tag ? `<span class="price-tag">${esc(tag)}</span>` : ''}
+      <div class="card-link">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    </div>`;
+  if (imgSrc) {
+    const ph = el.querySelector('.ph');
+    ph.style.backgroundImage = cssUrl(imgSrc);
+    ph.style.backgroundSize = 'cover';
+    ph.style.backgroundPosition = 'center';
+  }
+  return el;
+}
+
+// ---------- Supabase connection ----------
+const SUPABASE_URL = "https://cixlmdmycwxuvguzsbbh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_7M67DGKa0cpRKCel2IfMGw_uHFjKBO_";
+
+// ---- Safe loading: timeout + one retry + remembers the last good answer ----
+function readCache(key) { try { const v = localStorage.getItem('fj_cache:' + key); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function writeCache(key, data) { try { localStorage.setItem('fj_cache:' + key, JSON.stringify(data)); } catch (e) {} }
+
+async function fetchOnce(url, ms) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const res = await fetch(url, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }, signal: ctrl.signal });
+    if (!res.ok) throw new Error('status ' + res.status);
+    return await res.json();
+  } finally { clearTimeout(timer); }
+}
+
+// failValue = what to return if nothing could be loaded at all.
+// If the network is slow (more than 2.5 seconds) but this page was opened before, the saved copy is shown straight away.
+async function fetchTable(table, query, failValue = []) {
+  const url = `${SUPABASE_URL}/rest/v1/${table}?${query}`;
+  const cached = readCache(url);
+  const live = (async () => {
+    let lastErr;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try { const data = await fetchOnce(url, 8000); writeCache(url, data); return data; }
+      catch (e) { lastErr = e; }
+    }
+    throw lastErr;
+  })();
+  live.catch(() => {});
+  try {
+    if (!cached) return await live;
+    const fresh = await Promise.race([live, new Promise(r => setTimeout(() => r(null), 2500))]);
+    return fresh || cached;
+  } catch (err) {
+    console.error('Supabase fetch error:', err);
+    return cached || failValue;
+  }
+}
+
+const collGrid = document.getElementById('collectionsGrid');
+const prodGrid = document.getElementById('productsGrid');
+const workGrid = document.getElementById('workGrid');
+
+async function loadCatalog() {
+  // "Furniture for every room" collection cards — these come from the Product
+  // table (section='collection'), completely independent of Featured Pieces below.
+  const items = await fetchTable('Product', 'select=name,description,category,image_url,section&section=eq.collection&order=display_order.asc.nullslast');
+  const collections = items.filter(i => i.section === 'collection');
+  collections.forEach(i => collGrid.appendChild(makeCard(i.name, i.description, null, i.image_url || null, `category.html?name=${encodeURIComponent(i.category || i.name)}`)));
+}
+
+async function loadFeaturedPieces() {
+  // "A few favourites" — its own separate table, fully independent of Collections/Categories.
+  // Shown as category tiles (Bed, Wardrobe, TV Unit, Dressing Table, Sofa, …), each
+  // linking to its own detail page listing every piece added to that category.
+  const items = await fetchTable('Featured_Products', 'select=category,image_url,display_order&order=display_order.asc.nullslast');
+  const categories = {};
+  items.forEach(i => {
+    const cat = (i.category || '').trim() || 'Uncategorized';
+    if (!categories[cat]) categories[cat] = [];
+    categories[cat].push(i);
+  });
+  Object.keys(categories).sort((a, b) => a.localeCompare(b)).forEach(cat => {
+    const group = categories[cat];
+    const thumb = group[0];
+    prodGrid.appendChild(makeCard(
+      cat,
+      `${group.length} piece${group.length === 1 ? '' : 's'} in this category`,
+      null,
+      thumb.image_url || null,
+      `featured-category.html?name=${encodeURIComponent(cat)}`
+    ));
+  });
+}
+
+async function loadGallery() {
+  // "Our Work" — same system as Featured Pieces: one tile per category, each linking to
+  // work-category.html (list of projects), which links to work-project.html (one project).
+  const items = await fetchTable('Gallery', 'select=id,project_name,description,category,image_url&order=id.asc');
+  const categories = {};
+  const noCategory = [];
+  items.forEach(i => {
+    const cat = (i.category || '').trim();
+    if (!cat) { noCategory.push(i); return; }
+    if (!categories[cat]) categories[cat] = [];
+    categories[cat].push(i);
+  });
+  Object.keys(categories).sort((a, b) => a.localeCompare(b)).forEach(cat => {
+    const group = categories[cat];
+    workGrid.appendChild(makeCard(
+      cat,
+      `${group.length} project${group.length === 1 ? '' : 's'} in this category`,
+      null,
+      group[0].image_url || null,
+      `work-category.html?name=${encodeURIComponent(cat)}`
+    ));
+  });
+  // Photos with no category still show, each opening its own project page.
+  noCategory.forEach(i => workGrid.appendChild(makeCard(i.project_name, i.description, null, i.image_url || null, `work-project.html?id=${encodeURIComponent(i.id)}`)));
+}
+
+async function loadTestimonials() {
+  const grid = document.getElementById('testimonialsGrid');
+  const note = document.getElementById('testiNote');
+  const items = await fetchTable('Testimonials', 'select=*');
+  let anyPlaceholder = false;
+  items.forEach(i => {
+    if ((i.customer_name || '').toLowerCase().includes('placeholder')) anyPlaceholder = true;
+    const el = document.createElement('div');
+    el.className = 'testi';
+    const who = i.project_type ? `${i.customer_name}, ${i.project_type}` : i.customer_name;
+    el.innerHTML = `<p>"${esc(i.review_text)}"</p><p class="who">— ${esc(who)}</p>`;
+    grid.appendChild(el);
+  });
+  if (anyPlaceholder) note.style.display = 'block';
+}
+
+async function loadFooterSettings() {
+  const items = await fetchTable('Settings', 'select=*');
+  const settings = {};
+  items.forEach(i => { settings[i.key] = i.value; });
+
+  if (settings.whatsapp) {
+    const el = document.getElementById('footerWhatsapp');
+    const digits = settings.whatsapp.replace(/[^0-9]/g, '');
+    el.href = `https://wa.me/${digits}`;
+    el.textContent = `WhatsApp — ${settings.whatsapp}`;
+    const fw = document.getElementById('formWhatsapp');
+    if (fw) fw.href = `https://wa.me/${digits}`;
+  }
+  if (settings.email) {
+    const el = document.getElementById('footerEmail');
+    el.href = `mailto:${settings.email}`;
+    el.textContent = settings.email;
+  }
+  if (settings.address) {
+    const el = document.getElementById('footerAddress');
+    el.textContent = settings.address;
+  }
+  if (settings.instagram) {
+    const el = document.getElementById('footerInstagram');
+    el.href = settings.instagram;
+    el.textContent = 'Instagram';
+  }
+  if (settings.facebook) {
+    const el = document.getElementById('footerFacebook');
+    el.href = settings.facebook;
+    el.textContent = 'Facebook';
+  }
+}
+
+async function loadPageContent() {
+  const rows = await fetchTable('Page_Content', 'select=*&order=display_order.asc.nullslast');
+  if (!rows.length) return; // keep the built-in defaults already in the HTML if the table is empty
+
+  const bySection = {};
+  const steps = [];
+  rows.forEach(r => {
+    if (r.section === 'craftsmanship_step') steps.push(r);
+    else bySection[r.section] = r;
+  });
+
+  const setText = (id, value) => { if (value) document.getElementById(id).textContent = value; };
+  const setImage = (id, url, label) => {
+    if (!url) return;
+    const el = document.getElementById(id);
+    el.style.backgroundImage = cssUrl(url);
+    el.style.backgroundSize = 'cover';
+    el.style.backgroundPosition = 'center';
+    el.innerHTML = '';
+  };
+
+  if (bySection.hero) {
+    setText('heroHeading', bySection.hero.heading);
+    setText('heroSubtext', bySection.hero.body_text);
+    setImage('heroImage', bySection.hero.image_url);
+    try { if (bySection.hero.image_url) localStorage.setItem('fj_hero', bySection.hero.image_url); } catch (e) {}
+  }
+  if (bySection.who_we_are) {
+    setText('whoWeAreHeading', bySection.who_we_are.heading);
+    setText('whoWeAreText', bySection.who_we_are.body_text);
+    setImage('whoWeAreImage', bySection.who_we_are.image_url);
+  }
+  if (bySection.custom_furniture) {
+    setText('customFurnitureHeading', bySection.custom_furniture.heading);
+    setText('customFurnitureText', bySection.custom_furniture.body_text);
+    setImage('customFurnitureImage', bySection.custom_furniture.image_url);
+  }
+  if (bySection.craftsmanship_intro) {
+    setText('craftsmanshipHeading', bySection.craftsmanship_intro.heading);
+    setText('craftsmanshipText', bySection.craftsmanship_intro.body_text);
+  }
+
+  const stripEl = document.getElementById('craftsmanshipStrip');
+  if (steps.length) {
+    stripEl.innerHTML = '';
+    steps.forEach(s => {
+      const el = document.createElement('div');
+      el.className = 'ph';
+      if (s.heading) {
+        const label = document.createElement('span');
+        label.textContent = s.heading;
+        el.appendChild(label);
+      }
+      if (s.image_url) {
+        el.style.backgroundImage = cssUrl(s.image_url);
+        el.style.backgroundSize = 'cover';
+        el.style.backgroundPosition = 'center';
+        el.tabIndex = 0;
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', `View ${s.heading || 'photo'} full screen`);
+        el.style.cursor = 'zoom-in';
+        const open = () => {
+          const photos = steps.filter(x => x.image_url);
+          openViewer(photos, photos.indexOf(s));
+        };
+        el.addEventListener('click', open);
+        el.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+        });
+      }
+      stripEl.appendChild(el);
+    });
+  }
+}
+
+// Show the last hero photo straight away (so an old photo never flashes), then refresh from the server.
+try {
+  const savedHero = localStorage.getItem('fj_hero');
+  if (savedHero) document.getElementById('heroImage').style.backgroundImage = cssUrl(savedHero);
+} catch (e) {}
+
+loadCatalog();
+loadFeaturedPieces();
+loadGallery();
+loadTestimonials();
+loadFooterSettings();
+loadPageContent();
+
+// Form validation + real submission via Formspree (fetch, so we can tell whether it really worked).
+const form = document.getElementById('quoteForm');
+const status = document.getElementById('formStatus');
+const submitBtn = form.querySelector('button[type="submit"]');
+
+function showFormStatus(kind, text) {
+  status.className = kind;
+  status.textContent = text;
+  status.style.display = 'block';
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  let valid = true;
+  form.querySelectorAll('[required]').forEach(input => {
+    const field = input.closest('.field');
+    let ok = input.value.trim().length > 0;
+    if (input.type === 'email' && ok) ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value);
+    if (input.type === 'tel' && ok) ok = input.value.replace(/[^0-9]/g,'').length >= 7;
+    field.classList.toggle('invalid', !ok);
+    if (!ok) valid = false;
+  });
+  if (!valid) { status.className=''; status.style.display='none'; return; }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending…';
+  status.className=''; status.style.display='none';
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' },
+    });
+    if (res.ok) {
+      showFormStatus('ok', "Thanks — your enquiry has been sent. We'll get back to you shortly.");
+      form.reset();
+    } else {
+      showFormStatus('err', 'Sorry, your enquiry could not be sent. Please try again, or message us on WhatsApp.');
+    }
+  } catch (err) {
+    showFormStatus('err', 'Sorry, your enquiry could not be sent. Please check your internet and try again, or message us on WhatsApp.');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Enquiry';
+  }
+});
+</script>
+
+<dialog class="viewer" id="viewer" aria-label="Photo viewer">
+  <div class="viewer-track" id="viewerTrack"></div>
+  <span class="viewer-count" id="viewerCount"></span>
+  <button type="button" class="viewer-close" id="viewerClose" aria-label="Close">✕</button>
+</dialog>
+<script>
+// Full-screen photo viewer: swipe sideways, close with ✕ or the phone's Back button.
+const viewer = document.getElementById('viewer');
+const viewerTrack = document.getElementById('viewerTrack');
+const viewerCount = document.getElementById('viewerCount');
+
+function updateViewerCount() {
+  const i = Math.round(viewerTrack.scrollLeft / (viewerTrack.clientWidth || 1));
+  viewerCount.textContent = `${i + 1} / ${viewerTrack.children.length}`;
+}
+
+function openViewer(photos, index) {
+  viewerTrack.innerHTML = '';
+  photos.forEach(p => {
+    const fig = document.createElement('figure');
+    const img = document.createElement('img');
+    img.src = p.image_url;
+    img.alt = p.heading || '';
+    const cap = document.createElement('figcaption');
+    cap.textContent = p.heading || '';
+    fig.append(img, cap);
+    viewerTrack.appendChild(fig);
+  });
+  viewer.showModal();
+  document.body.style.overflow = 'hidden';
+  viewerTrack.scrollLeft = index * viewerTrack.clientWidth;
+  updateViewerCount();
+  history.pushState({ viewer: true }, '');
+}
+
+viewerTrack.addEventListener('scroll', updateViewerCount);
+document.getElementById('viewerClose').addEventListener('click', () => viewer.close());
+viewer.addEventListener('close', () => {
+  document.body.style.overflow = '';
+  if (history.state && history.state.viewer) history.back();
+});
+window.addEventListener('popstate', () => { if (viewer.open) viewer.close(); });
+</script>
+</body>
+</html>
